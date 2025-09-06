@@ -6,16 +6,41 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    
+    @State private var settingsSheetPresented = false
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            Tab {
+                NavigationStack {
+                    HomeView()
+                }
+            } label: {
+                Label("Home", systemImage: "house.fill")
+            }
+            
+            Tab {
+                HomeworkView()
+            } label: {
+                Label("Homework", systemImage: "book.fill")
+            }
+            
+            Tab {
+                NavigationStack{
+                    CalendarView()
+                }
+            } label: {
+                Label("Calendar", systemImage: "calendar")
+            }
         }
-        .padding()
+        .tabViewStyle(.sidebarAdaptable)
+        .defaultAdaptableTabBarPlacement(.tabBar)
+        .sheet(isPresented: $settingsSheetPresented) {
+            Text("Settings")
+        }
     }
 }
 
